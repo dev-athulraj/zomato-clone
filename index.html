@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zomato - Find the best restaurants, cafés, and bars</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-text">zomato</span>
+    </a>
+    <div class="nav-right">
+      <a href="#" class="nav-link">Investor Relations</a>
+      <a href="#" class="nav-link">Add restaurant</a>
+      <a href="#" class="nav-link">Get the App</a>
+      <div class="nav-divider"></div>
+      <button class="nav-btn nav-btn--outline" onclick="openModal('login')">Log in</button>
+      <button class="nav-btn nav-btn--filled" onclick="openModal('signup')">Sign up</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-image"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Find the best<br>restaurants, cafés, and bars</h1>
+    <div class="search-box">
+      <div class="search-location">
+        <i class="fas fa-map-marker-alt location-icon"></i>
+        <input type="text" class="search-input" id="locationInput" placeholder="Mumbai, Maharashtra, India" />
+        <button class="detect-btn" onclick="detectLocation()">
+          <i class="fas fa-crosshairs"></i>&nbsp;Detect
+        </button>
+        <div class="search-sep"></div>
+      </div>
+      <div class="search-query">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" id="queryInput" placeholder="Search for restaurant, cuisine or a dish" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ORDER / DINING / NIGHTLIFE CARDS
+══════════════════════════════════════ -->
+<section class="choices-section">
+  <div class="container">
+    <div class="choices-grid">
+
+      <div class="choice-card choice-card--orange" onclick="showTab('order')">
+        <div class="choice-text">
+          <h3>Order food</h3>
+          <p>Order from 1000+ restaurants</p>
+          <span class="choice-link">Explore <i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="choice-art choice-art--orange">
+          <img src="https://b.zmtcdn.com/web_assets/81f3ff974d82a4b80b2a7e67e25a4420_1565764659.png" alt="" onerror="this.style.fontSize='60px';this.textContent='🛵';this.style.display='flex';this.style.alignItems='flex-end'"/>
+        </div>
+      </div>
+
+      <div class="choice-card choice-card--pink" onclick="showTab('dining')">
+        <div class="choice-text">
+          <h3>Dining out</h3>
+          <p>Explore the best restaurants</p>
+          <span class="choice-link">Explore <i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="choice-art choice-art--pink">
+          <img src="https://b.zmtcdn.com/web_assets/9e5a15f82bb1ef5588e074d012a17d60_1567580042.png" alt="" onerror="this.style.fontSize='60px';this.textContent='🍽️'"/>
+        </div>
+      </div>
+
+      <div class="choice-card choice-card--purple" onclick="showTab('nightlife')">
+        <div class="choice-text">
+          <h3>Nightlife and clubs</h3>
+          <p>Find the best pubs & bars</p>
+          <span class="choice-link">Explore <i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="choice-art choice-art--purple">
+          <img src="https://b.zmtcdn.com/web_assets/2a5a90e72429b15f8e233552b46a1510_1567580143.png" alt="" onerror="this.style.fontSize='60px';this.textContent='🎉'"/>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TABS BAR
+══════════════════════════════════════ -->
+<section class="tabs-bar" id="tabsBar">
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" id="tab-order" onclick="switchTab('order')">
+        <i class="fas fa-motorcycle"></i>&nbsp; Order Food
+      </button>
+      <button class="tab" id="tab-dining" onclick="switchTab('dining')">
+        <i class="fas fa-utensils"></i>&nbsp; Dining Out
+      </button>
+      <button class="tab" id="tab-nightlife" onclick="switchTab('nightlife')">
+        <i class="fas fa-glass-martini-alt"></i>&nbsp; Nightlife &amp; Clubs
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ORDER FOOD CONTENT
+══════════════════════════════════════ -->
+<div class="tab-content" id="content-order">
+
+  <!-- What's on your mind -->
+  <section class="section-block">
+    <div class="container">
+      <h2 class="section-title">What's on your mind?</h2>
+      <div class="cuisines-scroll">
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#ff9a9e,#f8748c)">🍕</div><span>Pizza</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#f6d365,#fda085)">🍔</div><span>Burger</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#a18cd1,#c589d3)">🍜</div><span>Noodles</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#84fab0,#2fc4b2)">🥗</div><span>Salads</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#fccb90,#d57eeb)">🍛</div><span>Biryani</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#fddb92,#f5c542)">🍰</div><span>Cake</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#a1c4fd,#6ec6f5)">🍣</div><span>Sushi</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#f093fb,#f5576c)">🌮</div><span>Mexican</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">🥤</div><span>Shakes</span></div>
+        <div class="cuisine-item"><div class="cuisine-emoji-circle" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🍦</div><span>Ice Cream</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Restaurants -->
+  <section class="section-block section-alt">
+    <div class="container">
+      <div class="section-hdr">
+        <h2 class="section-title">Popular restaurants</h2>
+        <a href="#" class="see-all">See all <i class="fas fa-chevron-right"></i></a>
+      </div>
+      <div class="restaurant-row">
+        <div class="r-card" onclick="">
+          <div class="r-img">
+            <img src="https://b.zmtcdn.com/data/pictures/chains/4/19070/b7595038d9db8b8c5b7c5a6a16f3ae62_featured_v2.jpg?fit=around|363:200&crop=363:200;*,*" alt="Burger King" onerror="this.src='https://via.placeholder.com/363x200/e74c3c/fff?text=Burger+King'"/>
+            <div class="r-offer">40% off upto ₹80</div>
+          </div>
+          <div class="r-body">
+            <div class="r-row1">
+              <h3>Burger King</h3>
+              <span class="r-badge green"><i class="fas fa-star"></i> 4.3</span>
+            </div>
+            <p class="r-cuisines">Burgers · American · Fast Food</p>
+            <div class="r-bottom">
+              <span>₹200 for one</span><span class="dot">·</span><span>25-30 mins</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="r-card">
+          <div class="r-img">
+            <img src="https://b.zmtcdn.com/data/pictures/chains/2/18116/36e14c2c4c54ccbc0d43f52f43d0e5c6_featured_v2.jpg?fit=around|363:200&crop=363:200;*,*" alt="KFC" onerror="this.src='https://via.placeholder.com/363x200/e67e22/fff?text=KFC'"/>
+            <div class="r-offer">20% off upto ₹100</div>
+          </div>
+          <div class="r-body">
+            <div class="r-row1">
+              <h3>KFC</h3>
+              <span class="r-badge green"><i class="fas fa-star"></i> 4.1</span>
+            </div>
+            <p class="r-cuisines">Burgers · Fast Food · Chicken</p>
+            <div class="r-bottom">
+              <span>₹300 for one</span><span class="dot">·</span><span>30-35 mins</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="r-card">
+          <div class="r-img">
+            <img src="https://b.zmtcdn.com/data/pictures/chains/7/18930/d7977b82d69f2b3bde8f8cbb7dace793_featured_v2.jpg?fit=around|363:200&crop=363:200;*,*" alt="Dominos" onerror="this.src='https://via.placeholder.com/363x200/3498db/fff?text=Domino%27s'"/>
+            <div class="r-offer">Free Delivery</div>
+          </div>
+          <div class="r-body">
+            <div class="r-row1">
+              <h3>Domino's Pizza</h3>
+              <span class="r-badge green"><i class="fas fa-star"></i> 4.2</span>
+            </div>
+            <p class="r-cuisines">Pizzas · Italian · Fast Food</p>
+            <div class="r-bottom">
+              <span>₹400 for one</span><span class="dot">·</span><span>20-25 mins</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="r-card">
+          <div class="r-img">
+            <img src="https://b.zmtcdn.com/data/pictures/3/18640973/ad0492cf2aadbbf6ed48e85c40bb3c48_featured_v2.jpg?fit=around|363:200&crop=363:200;*,*" alt="Biryani" onerror="this.src='https://via.placeholder.com/363x200/8e44ad/fff?text=Biryani+Blues'"/>
+          </div>
+          <div class="r-body">
+            <div class="r-row1">
+              <h3>Biryani Blues</h3>
+              <span class="r-badge green"><i class="fas fa-star"></i> 4.4</span>
+            </div>
+            <p class="r-cuisines">Biryani · Mughlai · North Indian</p>
+            <div class="r-bottom">
+              <span>₹350 for one</span><span class="dot">·</span><span>35-40 mins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-hdr">
+        <div>
+          <h2 class="section-title">Order from our top collections</h2>
+          <p class="section-sub">Explore curated lists of the best restaurants near you</p>
+        </div>
+        <a href="#" class="see-all">See all <i class="fas fa-chevron-right"></i></a>
+      </div>
+      <div class="collections-grid">
+        <div class="col-card">
+          <img src="https://b.zmtcdn.com/data/collections/03516aed7f0c1e7c19b44bc56a4f8a25_1613985854.jpg" alt="" onerror="this.src='https://via.placeholder.com/280x160/e74c3c/fff?text=Newly+Opened'"/>
+          <div class="col-card-info"><h4>Newly Opened</h4><p>8 Places</p></div>
+        </div>
+        <div class="col-card">
+          <img src="https://b.zmtcdn.com/data/collections/b9b8dd5e4a87db0f65f2e484f7ea6a31_1613985853.jpg" alt="" onerror="this.src='https://via.placeholder.com/280x160/3498db/fff?text=Budget+Meals'"/>
+          <div class="col-card-info"><h4>Budget Meals</h4><p>12 Places</p></div>
+        </div>
+        <div class="col-card">
+          <img src="https://b.zmtcdn.com/data/collections/7f8f855e9e0b3e4cb62a34c59ef16bf6_1566566989.jpg" alt="" onerror="this.src='https://via.placeholder.com/280x160/27ae60/fff?text=Healthy+Food'"/>
+          <div class="col-card-info"><h4>Healthy Food</h4><p>6 Places</p></div>
+        </div>
+        <div class="col-card">
+          <img src="https://b.zmtcdn.com/data/collections/0d54795e1db82f5c29a95c3d6e85b62a_1566566989.jpg" alt="" onerror="this.src='https://via.placeholder.com/280x160/e67e22/fff?text=Pure+Veg'"/>
+          <div class="col-card-info"><h4>Pure Veg</h4><p>15 Places</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     DINING OUT CONTENT
+══════════════════════════════════════ -->
+<div class="tab-content hidden" id="content-dining">
+  <section class="section-block">
+    <div class="container">
+      <h2 class="section-title">Top picks for dining out</h2>
+      <div class="restaurant-row">
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/chains/2/18916582/de18c5ded0c9f3fe4a81f54fdde5bdfa_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/c0392b/fff?text=Barbeque+Nation'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>Barbeque Nation</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.6</span></div>
+            <p class="r-cuisines">North Indian · Barbecue · Kebabs</p>
+            <div class="r-bottom"><span>₹900 for two</span></div>
+          </div>
+        </div>
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/4/51004/8327cd5ee03b37de3fe9ee47d7c4f07b_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/8e44ad/fff?text=Punjab+Grill'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>Punjab Grill</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.4</span></div>
+            <p class="r-cuisines">North Indian · Mughlai · Punjabi</p>
+            <div class="r-bottom"><span>₹1500 for two</span></div>
+          </div>
+        </div>
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/6/54746/cf98abab0d3f86a5f03a65a8e3c0b18b_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/16a085/fff?text=Social'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>Social</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.3</span></div>
+            <p class="r-cuisines">Continental · American · Beverages</p>
+            <div class="r-bottom"><span>₹1200 for two</span></div>
+          </div>
+        </div>
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/0/18231280/6f1dbb6b20c86c6d5d79cdec09ec91e9_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/2980b9/fff?text=Mainland+China'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>Mainland China</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.2</span></div>
+            <p class="r-cuisines">Chinese · Asian · Thai</p>
+            <div class="r-bottom"><span>₹1800 for two</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════
+     NIGHTLIFE CONTENT
+══════════════════════════════════════ -->
+<div class="tab-content hidden" id="content-nightlife">
+  <section class="section-block">
+    <div class="container">
+      <h2 class="section-title">Top pubs &amp; bars near you</h2>
+      <div class="restaurant-row">
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/1/60401/39d17a4b14f4fc4d7cfedb3bd21ac2bb_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/1a1a2e/fff?text=Hauz+Khas+Social'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>The Hauz Khas Social</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.5</span></div>
+            <p class="r-cuisines">Bar · Pub · Casual Dining</p>
+            <div class="r-bottom"><span>₹1200 for two</span></div>
+          </div>
+        </div>
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/5/56465/85e17e47acd6e4cc1a2b56da04c12a45_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/16213e/fff?text=Kitty+Su'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>Kitty Su</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.3</span></div>
+            <p class="r-cuisines">Night Club · Bar · Lounge</p>
+            <div class="r-bottom"><span>₹2500 for two</span></div>
+          </div>
+        </div>
+        <div class="r-card">
+          <div class="r-img"><img src="https://b.zmtcdn.com/data/pictures/5/18247415/2ffb6adc45b9f46e43a55fbc96a00c62_featured_v2.jpg" alt="" onerror="this.src='https://via.placeholder.com/363x200/0f3460/fff?text=Molecule+Air+Bar'"/></div>
+          <div class="r-body">
+            <div class="r-row1"><h3>Molecule Air Bar</h3><span class="r-badge green"><i class="fas fa-star"></i> 4.4</span></div>
+            <p class="r-cuisines">Lounge · Bar · Rooftop</p>
+            <div class="r-bottom"><span>₹1800 for two</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════
+     APP DOWNLOAD
+══════════════════════════════════════ -->
+<section class="app-section">
+  <div class="container app-inner">
+    <div class="app-text">
+      <h2>Get the Zomato app</h2>
+      <p>We will send you a link, open it on your phone to download the app</p>
+      <div class="app-phone-row">
+        <div class="app-phone-field">
+          <div class="phone-code">
+            <img src="https://flagcdn.com/w20/in.png" alt="IN" onerror="this.style.display='none'"/>
+            <span>+91</span>
+            <i class="fas fa-chevron-down" style="font-size:10px;color:#aaa"></i>
+          </div>
+          <input type="tel" placeholder="Enter mobile number"/>
+          <button>Share App Link</button>
+        </div>
+      </div>
+      <p class="app-or-text">Or download from</p>
+      <div class="store-buttons">
+        <a href="#" class="store-btn">
+          <i class="fab fa-google-play"></i>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+        <a href="#" class="store-btn">
+          <i class="fab fa-apple"></i>
+          <span><small>Download on the</small>App Store</span>
+        </a>
+      </div>
+    </div>
+    <div class="app-mockup">
+      <img src="https://b.zmtcdn.com/web_assets/b40b97e7022da78a3313ef76f65dc9b0_1583262004.png" alt="Zomato App" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand-col">
+        <span class="footer-logo">zomato</span>
+        <p>© 2024 Zomato Limited</p>
+        <div class="country-links">
+          <a class="country-btn active" href="#">India</a>
+          <a class="country-btn" href="#">Lebanon</a>
+          <a class="country-btn" href="#">Ireland</a>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>About Zomato</h5>
+        <a href="#">Who We Are</a>
+        <a href="#">Blog</a>
+        <a href="#">Work With Us</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Report Fraud</a>
+        <a href="#">Press Kit</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Zomaverse</h5>
+        <a href="#">Zomato</a>
+        <a href="#">Blinkit</a>
+        <a href="#">Feeding India</a>
+        <a href="#">Hyperpure</a>
+        <a href="#">Zomaland</a>
+        <a href="#">District</a>
+        <a href="#">Weather Union</a>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>For Restaurants</h5>
+        <a href="#">Add a Restaurant</a>
+        <a href="#">Order Food Online</a>
+        <a href="#">Partner With Us</a>
+        <a href="#">Apps for You</a>
+        <h5 style="margin-top:24px">For Enterprises</h5>
+        <a href="#">Zomato for Enterprise</a>
+      </div>
+
+      <div class="footer-links-col">
+        <h5>Learn More</h5>
+        <a href="#">Privacy</a>
+        <a href="#">Security</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Social Media</a>
+        <h5 style="margin-top:24px">Social Links</h5>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     AUTH MODAL
+══════════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <button class="modal-close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+
+  <div class="modal-tabs">
+    <button class="modal-tab active" id="mtab-login" onclick="switchModalTab('login')">Log in</button>
+    <button class="modal-tab" id="mtab-signup" onclick="switchModalTab('signup')">Sign up</button>
+  </div>
+
+  <div id="mpanel-login">
+    <h3 class="modal-title">Login</h3>
+    <p class="modal-hint">or <a href="#" onclick="switchModalTab('signup');return false;">create an account</a></p>
+    <div class="modal-phone-wrap">
+      <span class="mphone-code">🇮🇳 +91</span>
+      <input type="tel" class="mphone-input" placeholder="Enter your phone number"/>
+    </div>
+    <p class="modal-terms">By clicking on Login, I accept the <a href="#">Terms &amp; Conditions</a> &amp; <a href="#">Privacy Policy</a></p>
+    <button class="modal-primary-btn">Login</button>
+    <div class="modal-or"><span>or</span></div>
+    <button class="modal-social google-btn"><i class="fab fa-google"></i> Continue with Google</button>
+    <button class="modal-social fb-btn"><i class="fab fa-facebook-f"></i> Continue with Facebook</button>
+  </div>
+
+  <div id="mpanel-signup" class="hidden">
+    <h3 class="modal-title">Create account</h3>
+    <p class="modal-hint">or <a href="#" onclick="switchModalTab('login');return false;">login to your account</a></p>
+    <input type="text" class="modal-field" placeholder="Full name"/>
+    <div class="modal-phone-wrap">
+      <span class="mphone-code">🇮🇳 +91</span>
+      <input type="tel" class="mphone-input" placeholder="Mobile number"/>
+    </div>
+    <input type="email" class="modal-field" placeholder="Email address"/>
+    <button class="modal-primary-btn">Create Account</button>
+    <div class="modal-or"><span>or</span></div>
+    <button class="modal-social google-btn"><i class="fab fa-google"></i> Continue with Google</button>
+    <button class="modal-social fb-btn"><i class="fab fa-facebook-f"></i> Continue with Facebook</button>
+  </div>
+</div>
+
+<script>
+  // ─ Navbar on scroll ─
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─ Main tabs ─
+  function switchTab(name) {
+    ['order','dining','nightlife'].forEach(t => {
+      document.getElementById('tab-' + t).classList.remove('active');
+      document.getElementById('content-' + t).classList.add('hidden');
+    });
+    document.getElementById('tab-' + name).classList.add('active');
+    document.getElementById('content-' + name).classList.remove('hidden');
+  }
+
+  function showTab(name) {
+    switchTab(name);
+    document.getElementById('tabsBar').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─ Modal ─
+  function openModal(type) {
+    document.getElementById('overlay').classList.add('active');
+    document.getElementById('modal').classList.add('active');
+    switchModalTab(type);
+  }
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('active');
+    document.getElementById('modal').classList.remove('active');
+  }
+  function switchModalTab(type) {
+    ['login','signup'].forEach(t => {
+      document.getElementById('mtab-' + t).classList.remove('active');
+      document.getElementById('mpanel-' + t).classList.add('hidden');
+    });
+    document.getElementById('mtab-' + type).classList.add('active');
+    document.getElementById('mpanel-' + type).classList.remove('hidden');
+  }
+
+  // ─ Detect location ─
+  function detectLocation() {
+    if (!navigator.geolocation) return alert('Geolocation not supported');
+    document.getElementById('locationInput').value = 'Detecting…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`)
+        .then(r => r.json())
+        .then(d => {
+          const a = d.address;
+          document.getElementById('locationInput').value =
+            [a.city || a.town || a.village, a.state, a.country].filter(Boolean).join(', ');
+        }).catch(() => { document.getElementById('locationInput').value = 'Location found'; });
+    }, () => {
+      document.getElementById('locationInput').value = '';
+      alert('Unable to detect location.');
+    });
+  }
+</script>
+</body>
+</html>
