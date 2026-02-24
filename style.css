@@ -358,7 +358,7 @@ button { cursor: pointer; font-family: inherit; }
 .section-sub {
   font-size: 14px;
   color: var(--text3);
-  margin-top: -16px;
+  margin-top: 6px;
   margin-bottom: 24px;
 }
 .section-hdr {
